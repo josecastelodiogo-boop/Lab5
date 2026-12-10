@@ -1,0 +1,41 @@
+### Встроенный HTTP Client IntelliJ IDEA (Ultimate) / VS Code REST Client.
+### Сервер должен быть запущен: TecSolutionWebApp (порт 8080).
+
+### 1. Создать подписку -> 201 Created
+POST http://localhost:8080/api/subscriptions
+Content-Type: application/json
+
+< ./requests/test_sub.json
+
+### 2. Получить все подписки -> 200 OK
+GET http://localhost:8080/api/subscriptions
+
+### 3. VIP-клиенты (цена выше порога) -> 200 OK
+GET http://localhost:8080/api/subscriptions/vip?min=1200
+
+### 4. Оплата по существующему email -> 200 OK (+ письмо в фоновом потоке, видно в консоли сервера)
+POST http://localhost:8080/api/billing/pay
+Content-Type: application/json
+
+< ./requests/test_pay.json
+
+### 5. Оплата по несуществующему email -> 404 Not Found + {"error": "..."}
+POST http://localhost:8080/api/billing/pay
+Content-Type: application/json
+
+< ./requests/test_pay_notfound.json
+
+### 6. (доп.) Некорректные данные -> 400 Bad Request
+POST http://localhost:8080/api/subscriptions
+Content-Type: application/json
+
+{"email": "x@mail.com", "phone": "+79990000000", "ownerName": "X", "type": "ALIEN", "basePrice": 100}
+
+### 7. (доп.) Повторная регистрация того же email -> 409 Conflict
+POST http://localhost:8080/api/subscriptions
+Content-Type: application/json
+
+< ./requests/test_sub.json
+
+### 8. (доп.) Массовая параллельная оплата всех клиентов -> 200 OK {"paid": N, "failed": M}
+POST http://localhost:8080/api/billing/pay-all
