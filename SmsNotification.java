@@ -1,0 +1,12 @@
+package org.tecsolution.service.service.impl;
+
+import lombok.extern.slf4j.Slf4j;
+import org.tecsolution.service.service.NotificationService;
+
+@Slf4j
+public class SmsNotification implements NotificationService {
+    @Override
+    public void sendNotification(String message, String recipient) {
+        log.info("[SMS] На номер [{}] отправлено сообщение: {}", recipient, message);
+    }
+}
